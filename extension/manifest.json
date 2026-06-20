@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "DLP Advisor (QuillBot-style)",
+  "version": "0.2.0",
+  "description": "Advisory DLP: floating card + inline highlights + click-to-regenerate synthetic values. Never blocks send.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "DLP Advisor — history",
+    "default_popup": "src/popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "src/shared/contracts.js",
+        "src/shared/event_bus.js",
+        "src/shared/history_store.js",
+        "src/content/dom_adapter.js",
+        "src/content/highlight_overlay.js",
+        "src/content/findings_card.js",
+        "src/content/live_analyzer.js",
+        "src/content/interceptor.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/overlay.css", "src/content/card.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+/* Highlight host sits at document scroll origin; each .dlp-span is an
+   absolutely-positioned rectangle placed over a client-rect of the
+   corresponding finding's live DOM Range. No mirror, no text. */
+
+@keyframes dlp-span-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dlp-span-pulse-crit {
+  0%, 100% { background: rgba(220, 38, 38, 0.18); }
+  50%       { background: rgba(220, 38, 38, 0.34); }
+}
+
+.dlp-overlay-host {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+
+/* base span — default: high severity red */
+.dlp-span {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  border-bottom: 2px solid rgba(214, 69, 65, 0.85);
+  background: rgba(214, 69, 65, 0.14);
+  border-radius: 2px;
+  box-sizing: border-box;
+  animation: dlp-span-in 0.18s ease both;
+  transition: background 0.15s;
+}
+.dlp-span:hover { background: rgba(214, 69, 65, 0.30); }
+
+/* CRITICAL — pulsing red */
+.dlp-span.dlp-sev-critical {
+  border-bottom-color: rgba(220, 38, 38, 1);
+  background: rgba(220, 38, 38, 0.18);
+  animation: dlp-span-in 0.18s ease both, dlp-span-pulse-crit 2s ease-in-out 0.3s 4;
+}
+.dlp-span.dlp-sev-critical:hover { background: rgba(220, 38, 38, 0.36); }
+
+/* HIGH — orange */
+.dlp-span.dlp-sev-high {
+  border-bottom-color: rgba(234, 88, 12, 0.9);
+  background: rgba(234, 88, 12, 0.13);
+}
+.dlp-span.dlp-sev-high:hover { background: rgba(234, 88, 12, 0.26); }
+
+/* MEDIUM — amber */
+.dlp-span.dlp-sev-medium {
+  border-bottom-color: rgba(202, 138, 4, 0.85);
+  background: rgba(202, 138, 4, 0.12);
+}
+.dlp-span.dlp-sev-medium:hover { background: rgba(202, 138, 4, 0.24); }
+
+/* LOW — blue */
+.dlp-span.dlp-sev-low {
+  border-bottom-color: rgba(59, 130, 246, 0.8);
+  background: rgba(59, 130, 246, 0.12);
+}
+.dlp-span.dlp-sev-low:hover { background: rgba(59, 130, 246, 0.24); }
+
+/* Applied / replaced — green */
+.dlp-span.dlp-span-replaced {
+  border-bottom-color: rgba(30, 150, 90, 0.85);
+  background: rgba(30, 150, 90, 0.14);
+}
+.dlp-span.dlp-span-replaced:hover { background: rgba(30, 150, 90, 0.28); }

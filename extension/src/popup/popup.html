@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>DLP Advisor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="popup-header">
+      <div class="popup-header-left">
+        <span class="popup-logo">DLP</span>
+        <h1>Advisor</h1>
+      </div>
+      <div class="popup-header-right">
+        <span id="service-dot" class="popup-dot" title="Service status"></span>
+        <span id="service-state" class="popup-state">checking…</span>
+      </div>
+    </header>
+
+    <section class="popup-token">
+      <label for="token-input">Service token</label>
+      <div class="token-row">
+        <input id="token-input" type="password" autocomplete="off" placeholder="dev-local-token" />
+        <button id="token-save">Save</button>
+      </div>
+    </section>
+
+    <section class="popup-site">
+      <div class="site-row">
+        <div>
+          <div class="site-label">This site</div>
+          <div id="site-hostname" class="site-hostname">—</div>
+        </div>
+        <label class="toggle-label">
+          <input type="checkbox" id="site-enabled" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+      <p id="site-disabled-hint" class="settings-hint site-disabled-hint" hidden>
+        DLP is paused on this site. Enable the toggle to resume.
+      </p>
+    </section>
+
+    <section class="popup-settings">
+      <h2>Settings</h2>
+      <label class="settings-row">
+        <span>Analyze mode</span>
+        <select id="analyze-mode">
+          <option value="manual">Manual only</option>
+          <option value="punctuation">On punctuation</option>
+          <option value="realtime">While typing</option>
+        </select>
+      </label>
+      <label class="settings-row">
+        <span>Fix mode</span>
+        <select id="fix-mode">
+          <option value="manual">Manual</option>
+          <option value="auto_high">Auto — high/critical</option>
+          <option value="auto_all">Auto — everything</option>
+        </select>
+      </label>
+      <label class="settings-row">
+        <span>Min severity shown</span>
+        <select id="min-severity">
+          <option value="LOW">All (Low+)</option>
+          <option value="MEDIUM">Medium+</option>
+          <option value="HIGH">High+</option>
+          <option value="CRITICAL">Critical only</option>
+        </select>
+      </label>
+      <div class="settings-row">
+        <span>Floating card</span>
+        <button id="show-card">Show on page</button>
+      </div>
+      <p class="settings-hint">
+        Shortcuts: <kbd>Alt+A</kbd> analyze · <kbd>Alt+F</kbd> fix all · <kbd>Esc</kbd> hide card
+      </p>
+    </section>
+
+    <section class="popup-allowlist">
+      <div class="history-head">
+        <h2>Allowlist</h2>
+        <button id="allowlist-clear">Clear</button>
+      </div>
+      <div id="allowlist-list" class="allowlist-list">
+        <p class="history-empty">Nothing ignored yet.</p>
+      </div>
+    </section>
+
+    <section class="popup-history">
+      <div class="history-head">
+        <h2>History</h2>
+        <button id="history-clear">Clear</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="history-empty">No prompts reviewed yet.</p>
+      </div>
+    </section>
+
+    <footer class="popup-footer">
+      Advisory mode — send is never blocked.
+    </footer>
+
+    <!-- Full-popup modal for reviewing a single history entry -->
+    <div id="hd-modal" class="hd-modal" hidden>
+      <div class="hd-modal-header">
+        <div class="hd-modal-header-left">
+          <span class="popup-logo">DLP</span>
+          <div class="hd-modal-title">
+            <h2 id="hd-modal-heading">Prompt review</h2>
+            <div id="hd-modal-meta" class="hd-modal-meta">—</div>
+          </div>
+        </div>
+        <div class="hd-modal-header-right">
+          <button id="hd-prev" class="hd-nav" title="Older entry">&#8592;</button>
+          <span id="hd-position" class="hd-position">1 / 1</span>
+          <button id="hd-next" class="hd-nav" title="Newer entry">&#8594;</button>
+          <button id="hd-delete" class="hd-delete" title="Delete this entry">🗑</button>
+          <button id="hd-close" class="hd-close" title="Close">×</button>
+        </div>
+      </div>
+
+      <div class="hd-modal-body">
+        <section class="hd-section">
+          <div class="hd-section-head">
+            <h3>Annotated prompt</h3>
+            <div class="hd-legend">
+              <span class="hd-legend-item hd-legend-from">original</span>
+              <span class="hd-legend-item hd-legend-to">replacement</span>
+            </div>
+          </div>
+          <div id="hd-annotated" class="hd-annotated">—</div>
+        </section>
+
+        <section class="hd-section">
+          <div class="hd-section-head">
+            <h3>Replacements</h3>
+            <span id="hd-count" class="hd-count-pill">0</span>
+          </div>
+          <div id="hd-replacements" class="hd-replacements"></div>
+        </section>
+
+        <section class="hd-section">
+          <div class="hd-section-head">
+            <h3>Raw text</h3>
+            <div class="hd-tabs">
+              <button class="hd-tab hd-tab-active" data-tab="original">Original</button>
+              <button class="hd-tab" data-tab="sent">Sent</button>
+            </div>
+          </div>
+          <pre id="hd-raw" class="hd-raw"></pre>
+        </section>
+      </div>
+    </div>
+
+    <script src="../shared/contracts.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

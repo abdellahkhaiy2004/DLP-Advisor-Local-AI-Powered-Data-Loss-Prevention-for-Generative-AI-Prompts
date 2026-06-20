@@ -1,0 +1,29 @@
+# --- Secrets / environment ---
+.env
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# --- Runtime / audit artifacts ---
+runtime/
+*.log
+*.log.jsonl
+audit.log.jsonl
+
+# --- OS / editor ---
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
